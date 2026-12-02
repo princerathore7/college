@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acropolis | AI Bulk Selector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#0b1f3a;--navy2:#102b4e;--red:#e10600;--blue:#1769aa;--bg:#f3f6fb;--text:#17263b;--muted:#718096;--line:#e3e9f2;--green:#12845b;--shadow:0 14px 40px rgba(11,31,58,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,Arial,sans-serif;color:var(--text)}
+header{background:linear-gradient(115deg,var(--navy),#173d68);color:#fff;padding:25px clamp(18px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#c5d4e8;font-size:12px}
+.header-tag{border:1px solid #ffffff38;border-radius:30px;padding:9px 14px;font-size:12px;color:#e4edf8}
+main{width:min(1180px,94%);margin:28px auto 55px}.intro{margin-bottom:22px}.intro h2{margin:0 0 6px;color:var(--navy);font-size:25px}.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;min-width:0}.card h3{margin:0 0 5px;color:var(--navy);font-size:16px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+label{display:block;font-size:12px;font-weight:600;color:#34445b;margin:0 0 7px}.field{margin-bottom:16px}input,textarea,select{width:100%;border:1px solid #d8e0eb;border-radius:10px;padding:12px 13px;font:13px Poppins,sans-serif;color:var(--text);outline:none;background:#fff;transition:.2s}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa16}textarea{min-height:142px;resize:vertical;line-height:1.65}.hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.55}
+.range-box{border:1px dashed #b8c9dd;background:#f8fbff;border-radius:13px;padding:15px;margin-bottom:16px}.range-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}.range-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:9px}.range-grid input{padding:10px}.btn{border:0;border-radius:10px;padding:11px 15px;font:600 12px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:disabled{opacity:.5;cursor:not-allowed}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#173d68}.btn-red{background:var(--red);color:#fff}.btn-light{background:#edf3fa;color:var(--navy)}.btn-green{background:var(--green);color:#fff}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.count-pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;background:#eaf3ff;color:#175b98;padding:7px 11px;font-size:11px;font-weight:700}
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}.action-option{border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s}.action-option:hover{border-color:#9bb6d3}.action-option.active{border:2px solid var(--blue);background:#f1f7ff;padding:12px}.action-option i{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#eaf1fa;color:var(--navy)}.action-option strong{font-size:12px;display:block}.action-option small{font-size:10px;color:var(--muted)}
+#actionFields{border-top:1px solid var(--line);padding-top:17px;margin-top:15px}.hidden{display:none!important}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.preview-list{border:1px solid var(--line);background:#fbfcfe;border-radius:12px;padding:12px;max-height:275px;overflow:auto;font:12px/1.9 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#31445d}.empty{color:#98a5b5;font-family:Poppins,sans-serif;font-size:12px;text-align:center;padding:35px 10px}
+.notice{border-radius:11px;padding:12px 14px;font-size:12px;line-height:1.6;margin:14px 0;display:none}.notice.error{display:block;background:#fff1f0;color:#a3231d;border:1px solid #ffd4d0}.notice.success{display:block;background:#eaf8f1;color:#126442;border:1px solid #c8edda}.notice.info{display:block;background:#edf5ff;color:#175b98;border:1px solid #d4e7ff}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#f5f8fc;border-radius:11px;padding:12px}.stat b{display:block;font-size:19px;color:var(--navy)}.stat span{font-size:10px;color:var(--muted)}
+.preview-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.warning{font-size:10px;color:#8a5a16;line-height:1.6;margin-top:14px;background:#fff8e9;border:1px solid #f6e4b8;padding:11px;border-radius:10px}
+footer{text-align:center;color:#9aa6b5;font-size:11px;padding:20px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:520px){.card{padding:16px}.range-grid{grid-template-columns:1fr 1fr}.range-grid .prefix{grid-column:1/-1}.action-grid{grid-template-columns:1fr}.intro h2{font-size:21px}.result-stats{gap:6px}.stat{padding:9px}.stat b{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">A</div><div><h1>ACROPOLIS</h1><p>ADMINISTRATION • BULK DATA MANAGEMENT</p></div></div>
+  <div class="header-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> AI BULK SELECTOR</div>
+</header>
+
+<main>
+  <div class="intro">
+    <h2>Bulk Student Data Updater</h2>
+    <p>Select students using enrollment numbers or generate a range with a prefix and start/end variables. Preview the complete selection before applying an update.</p>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h3><i class="fa-solid fa-users" style="color:var(--blue)"></i> 01. Select Students</h3>
+      <p class="sub">Paste enrollment numbers separated by commas, spaces or new lines, or generate a sequence using variables.</p>
+
+      <div class="range-box">
+        <div class="range-title"><i class="fa-solid fa-sliders"></i> Enrollment Range Generator</div>
+        <div class="range-grid">
+          <div class="field prefix"><label for="prefix">Key / Prefix</label><input id="prefix" placeholder="0827IT2411" autocomplete="off"></div>
+          <div class="field"><label for="rangeStart">Start variable</label><input id="rangeStart" placeholder="05" inputmode="numeric"></div>
+          <div class="field"><label for="rangeEnd">End variable</label><input id="rangeEnd" placeholder="52" inputmode="numeric"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="generateBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate & Add</button>
+          <button class="btn btn-light" id="clearRangeBtn" type="button">Clear fields</button>
+        </div>
+        <div class="hint">Example: Prefix <b>0827IT2411</b>, start <b>05</b>, end <b>52</b> generates 0827IT241105 through 0827IT241152, inclusive. Leading zeroes are preserved.</div>
+      </div>
+
+      <div class="field">
+        <label for="enrollments">Enrollment Numbers</label>
+        <textarea id="enrollments" placeholder="0827IT241105, 0827IT241106, 0827IT241107&#10;0827IT241108"></textarea>
+        <div class="hint">You can also paste a list directly here. Duplicate enrollment numbers are automatically removed in the preview.</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-light" id="parseBtn"><i class="fa-solid fa-list-check"></i> Build Preview</button>
+        <button class="btn btn-light" id="clearAllBtn"><i class="fa-regular fa-trash-can"></i> Clear selection</button>
+        <span class="count-pill" id="countPill"><i class="fa-solid fa-users"></i> 0 students</span>
+      </div>
+      <div id="selectionNotice" class="notice"></div>
+    </section>
+
+    <section class="card">
+      <h3><i class="fa-solid fa-pen-to-square" style="color:var(--blue)"></i> 02. Choose Operation</h3>
+      <p class="sub">Select what you want to update for every enrollment in the preview.</p>
+      <div class="action-grid" id="actionGrid">
+        <div class="action-option active" data-action="attendance"><i class="fa-solid fa-chart-pie"></i><div><strong>Attendance</strong><small>Set percentage</small></div></div>
+        <div class="action-option" data-action="class"><i class="fa-solid fa-graduation-cap"></i><div><strong>Class Update</strong><small>Change class</small></div></div>
+        <div class="action-option" data-action="pending_fees"><i class="fa-solid fa-wallet"></i><div><strong>Pending Fees</strong><small>Set pending amount</small></div></div>
+        <div class="action-option" data-action="fine"><i class="fa-solid fa-receipt"></i><div><strong>Bulk Fine</strong><small>Assign new fine</small></div></div>
+      </div>
+
+      <div id="actionFields">
+        <div class="field" id="attendanceField">
+          <label for="percentage">Attendance Percentage (%)</label>
+          <input type="number" id="percentage" min="0" max="100" step="0.01" placeholder="e.g. 85.5">
+          <div class="hint">Sets the manual attendance summary to the selected percentage.</div>
+        </div>
+        <div class="field hidden" id="classField">
+          <label for="className">New Class</label>
+          <input type="text" id="className" placeholder="e.g. 2nd Year IT1">
+          <div class="hint">Class update also resets the manual attendance summary, as configured in the backend.</div>
+        </div>
+        <div class="field hidden" id="feesField">
+          <label for="pendingFees">Pending Fees (₹)</label>
+          <input type="number" id="pendingFees" min="0" step="0.01" placeholder="e.g. 15000">
+        </div>
+        <div class="field hidden" id="fineField">
+          <label for="fineAmount">Fine Amount (₹)</label>
+          <input type="number" id="fineAmount" min="0.01" step="0.01" placeholder="e.g. 500">
+          <div style="height:12px"></div>
+          <label for="fineReason">Fine Reason</label>
+          <input type="text" id="fineReason" placeholder="e.g. Library Late Return">
+          <div class="hint">A new unpaid fine record will be created for each selected student. Existing fines are not overwritten.</div>
+        </div>
+      </div>
+      <div id="executeNotice" class="notice"></div>
+      <div class="warning"><i class="fa-solid fa-triangle-exclamation"></i> Review the enrollment list and operation carefully. This action updates every selected student. The backend checks that all enrollments exist before making changes.</div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <div class="preview-head">
+      <div><h3><i class="fa-solid fa-clipboard-check" style="color:var(--blue)"></i> 03. Selection Preview</h3><p class="sub" style="margin:4px 0 0">Review the exact enrollments that will receive the update.</p></div>
+      <span class="count-pill" id="previewCount">0 selected</span>
+    </div>
+    <div class="result-stats">
+      <div class="stat"><b id="statCount">0</b><span>Unique enrollments</span></div>
+      <div class="stat"><b id="statAction">Attendance</b><span>Selected operation</span></div>
+      <div class="stat"><b id="statValue">Not set</b><span>Update value</span></div>
+    </div>
+    <div id="previewList" class="preview-list"><div class="empty"><i class="fa-solid fa-arrow-up" style="font-size:20px;display:block;margin-bottom:8px"></i>Enter enrollment numbers or generate a range to see the preview.</div></div>
+    <div class="preview-actions">
+      <span class="hint" id="previewHint">No students selected.</span>
+      <button class="btn btn-red" id="executeBtn" disabled><i class="fa-solid fa-bolt"></i> Confirm & Execute Bulk Update</button>
+    </div>
+  </section>
+</main>
+<footer>Acropolis College Management System • Bulk Data Administration</footer>
+
+<script>
+(() => {
+  "use strict";
+  const API_ROOT = "https://college-hwbb.onrender.com";
+  const UPDATE_URL = `${API_ROOT}/api/admin/bulk-data/update`;
+  const MAX_SELECTION = 5000;
+
+  const $ = id => document.getElementById(id);
+  let selectedAction = "attendance";
+  let enrollments = [];
+
+  const actionNames = {
+    attendance: "Attendance",
+    class: "Class Update",
+    pending_fees: "Pending Fees",
+    fine: "Bulk Fine"
+  };
+
+  function parseList(value) {
+    const parts = String(value || "").split(/[,;\s]+/);
+    const seen = new Set();
+    const result = [];
+    for (const part of parts) {
+      const item = part.trim().toUpperCase();
+      if (item && !seen.has(item)) {
+        seen.add(item);
+        result.push(item);
+      }
+    }
+    return result;
+  }
+
+  function showNotice(id, type, message) {
+    const el = $(id);
+    el.className = `notice ${type}`;
+    el.textContent = message;
+  }
+  function hideNotice(id) {
+    const el = $(id);
+    el.className = "notice";
+    el.textContent = "";
+  }
+
+  function updateSelectionFromTextarea() {
+    enrollments = parseList($("enrollments").value);
+    if (enrollments.length > MAX_SELECTION) {
+      enrollments = enrollments.slice(0, MAX_SELECTION);
+      $("enrollments").value = enrollments.join(", ");
+      showNotice("selectionNotice", "error", `Maximum ${MAX_SELECTION} enrollments can be selected at once. Extra entries were omitted.`);
+    } else {
+      hideNotice("selectionNotice");
+    }
+    renderPreview();
+  }
+
+  function renderPreview() {
+    const count = enrollments.length;
+    $("countPill").innerHTML = `<i class="fa-solid fa-users"></i> ${count.toLocaleString()} students`;
+    $("previewCount").textContent = `${count.toLocaleString()} selected`;
+    $("statCount").textContent = count.toLocaleString();
+    $("statAction").textContent = actionNames[selectedAction];
+    $("statValue").textContent = getValueLabel();
+
+    const box = $("previewList");
+    if (!count) {
+      box.innerHTML = '<div class="empty"><i class="fa-solid fa-arrow-up" style="font-size:20px;display:block;margin-bottom:8px"></i>Enter enrollment numbers or generate a range to see the preview.</div>';
+      $("previewHint").textContent = "No students selected.";
+    } else {
+      box.textContent = enrollments.map((e, i) => `${String(i + 1).padStart(3, "0")}. ${e}`).join("\n");
+      $("previewHint").textContent = `${count.toLocaleString()} unique enrollment(s). All must exist in the student collection.`;
+    }
+    $("executeBtn").disabled = count === 0;
+  }
+
+  function getValueLabel() {
+    if (selectedAction === "attendance") {
+      const v = $("percentage").value;
+      return v === "" ? "Not set" : `${v}%`;
+    }
+    if (selectedAction === "class") return $("className").value.trim() || "Not set";
+    if (selectedAction === "pending_fees") {
+      const v = $("pendingFees").value;
+      return v === "" ? "Not set" : `₹${Number(v).toLocaleString("en-IN")}`;
+    }
+    const v = $("fineAmount").value;
+    return v === "" ? "Not set" : `₹${Number(v).toLocaleString("en-IN")}`;
+  }
+
+  function chooseAction(action) {
+    selectedAction = action;
+    document.querySelectorAll(".action-option").forEach(el => {
+      el.classList.toggle("active", el.dataset.action === action);
+    });
+    ["attendance", "class", "fees", "fine"].forEach(name => {
+      $(`${name}Field`).classList.add("hidden");
+    });
+    const map = {attendance:"attendanceField", class:"classField", pending_fees:"feesField", fine:"fineField"};
+    $(map[action]).classList.remove("hidden");
+    hideNotice("executeNotice");
+    renderPreview();
+  }
+
+  $("actionGrid").addEventListener("click", event => {
+    const option = event.target.closest(".action-option");
+    if (option) chooseAction(option.dataset.action);
+  });
+
+  $("generateBtn").addEventListener("click", () => {
+    const prefix = $("prefix").value.trim().toUpperCase();
+    const startText = $("rangeStart").value.trim();
+    const endText = $("rangeEnd").value.trim();
+
+    if (!prefix || !/^\d+$/.test(startText) || !/^\d+$/.test(endText)) {
+      showNotice("selectionNotice", "error", "Enter a prefix/key and numeric start and end variables.");
+      return;
+    }
+
+    const width = Math.max(startText.length, endText.length);
+    const start = Number(startText);
+    const end = Number(endText);
+    if (end < start) {
+      showNotice("selectionNotice", "error", "End variable must be greater than or equal to start variable.");
+      return;
+    }
+    const rangeCount = end - start + 1;
+    if (rangeCount > MAX_SELECTION) {
+      showNotice("selectionNotice", "error", `This range contains ${rangeCount} enrollments. Maximum allowed is ${MAX_SELECTION}.`);
+      return;
+    }
+
+    const generated = [];
+    for (let n = start; n <= end; n++) {
+      generated.push(prefix + String(n).padStart(width, "0"));
+    }
+
+    const combined = parseList($("enrollments").value + "\n" + generated.join("\n"));
+    if (combined.length > MAX_SELECTION) {
+      showNotice("selectionNotice", "error", `Combined selection exceeds ${MAX_SELECTION} enrollments. Clear the old list or use a smaller range.`);
+      return;
+    }
+    $("enrollments").value = combined.join(", ");
+    updateSelectionFromTextarea();
+    showNotice("selectionNotice", "success", `${generated.length} enrollment numbers generated and added. Total unique selection: ${enrollments.length}.`);
+  });
+
+  $("clearRangeBtn").addEventListener("click", () => {
+    $("prefix").value = "";
+    $("rangeStart").value = "";
+    $("rangeEnd").value = "";
+  });
+
+  $("parseBtn").addEventListener("click", updateSelectionFromTextarea);
+  $("enrollments").addEventListener("input", updateSelectionFromTextarea);
+
+  $("clearAllBtn").addEventListener("click", () => {
+    $("enrollments").value = "";
+    enrollments = [];
+    hideNotice("selectionNotice");
+    hideNotice("executeNotice");
+    renderPreview();
+  });
+
+  ["percentage", "className", "pendingFees", "fineAmount", "fineReason"].forEach(id => {
+    $(id).addEventListener("input", renderPreview);
+  });
+
+  function buildPayload() {
+    const payload = {
+      action: selectedAction,
+      enrollments: enrollments
+    };
+
+    if (selectedAction === "attendance") {
+      const value = $("percentage").value;
+      if (value === "" || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 100) {
+        throw new Error("Enter a valid attendance percentage between 0 and 100.");
+      }
+      payload.percentage = Number(value);
+    } else if (selectedAction === "class") {
+      const value = $("className").value.trim();
+      if (!value) throw new Error("Enter the new class name.");
+      payload.class = value;
+    } else if (selectedAction === "pending_fees") {
+      const value = $("pendingFees").value;
+      if (value === "" || !Number.isFinite(Number(value)) || Number(value) < 0) {
+        throw new Error("Enter a valid pending fees amount (zero or more).");
+      }
+      payload.pending_fees = Number(value);
+    } else if (selectedAction === "fine") {
+      const value = $("fineAmount").value;
+      if (value === "" || !Number.isFinite(Number(value)) || Number(value) <= 0) {
+        throw new Error("Enter a fine amount greater than zero.");
+      }
+      payload.fine = Number(value);
+      payload.reason = $("fineReason").value.trim() || "Bulk fine assigned";
+    }
+    return payload;
+  }
+
+  $("executeBtn").addEventListener("click", async () => {
+    if (!enrollments.length) return;
+
+    let payload;
+    try {
+      payload = buildPayload();
+    } catch (error) {
+      showNotice("executeNotice", "error", error.message);
+      return;
+    }
+
+    const summary = `${actionNames[selectedAction]}\nStudents: ${enrollments.length}\nValue: ${getValueLabel()}\n\nThis will update all selected students. Continue?`;
+    if (!window.confirm(summary)) return;
+
+    const button = $("executeBtn");
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Updating...';
+    hideNotice("executeNotice");
+
+    try {
+      const response = await fetch(UPDATE_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        let message = result.message || `Request failed (${response.status}).`;
+        if (Array.isArray(result.missing_enrollments) && result.missing_enrollments.length) {
+          message += ` Missing: ${result.missing_enrollments.join(", ")}`;
+        }
+        throw new Error(message);
+      }
+
+      showNotice(
+        "executeNotice",
+        "success",
+        `${result.message || "Bulk update completed."} Updated: ${result.updated_count ?? enrollments.length}/${result.requested_count ?? enrollments.length}.`
+      );
+    } catch (error) {
+      showNotice("executeNotice", "error", `${error.message} Check that the backend is deployed, the blueprint is registered, and CORS is configured.`);
+    } finally {
+      button.disabled = enrollments.length === 0;
+      button.innerHTML = '<i class="fa-solid fa-bolt"></i> Confirm & Execute Bulk Update';
+    }
+  });
+
+  renderPreview();
+})();
+</script>
+</body>
+</html>
