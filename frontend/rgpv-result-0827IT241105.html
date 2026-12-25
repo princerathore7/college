@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Academic Result - B.Tech IT</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #333;
+    background: #ffffff;
+    margin: 20px;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    border: 1px solid #888;
+    position: relative;
+}
+
+.header-banner {
+    background-color: #f7f3d5;
+    text-align: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid #888;
+}
+
+.header-banner h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+}
+
+.sample-label {
+    text-align: center;
+    background: #fff3cd;
+    color: #856404;
+    padding: 7px;
+    font-weight: bold;
+    border-bottom: 1px solid #888;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    border: 1px solid #888;
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.info-table td {
+    width: 25%;
+}
+
+.info-label {
+    color: #444;
+}
+
+.info-value {
+    color: #000;
+}
+
+.subjects-table th {
+    background-color: #dcdcdc;
+    font-weight: bold;
+    color: #000;
+}
+
+.subjects-table th.center,
+.subjects-table td.center {
+    text-align: center;
+}
+
+.col-subject {
+    width: 45%;
+}
+
+.col-total-credit,
+.col-earned-credit {
+    width: 18%;
+}
+
+.col-grade {
+    width: 19%;
+}
+
+.result-table th {
+    background-color: #dcdcdc;
+    font-weight: bold;
+    color: #000;
+}
+
+.result-table td {
+    height: 28px;
+}
+
+.result-center {
+    text-align: center;
+}
+
+.pass {
+    color: #008000;
+    font-weight: bold;
+}
+
+.footer-section {
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #000;
+    border-top: 1px solid #888;
+}
+
+.footer-section p {
+    margin: 4px 0;
+}
+
+.print-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: 12px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.print-link {
+    color: #006666;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+@media print {
+    body {
+        margin: 0;
+    }
+
+    .print-wrapper {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-banner">
+        <h1>Record Verification</h1>
+    </div>
+
+   
+    <!-- STUDENT DETAILS -->
+
+    <table class="info-table">
+
+        <tr>
+            <td class="info-label">Name</td>
+            <td class="info-value">PRINCE RATHORE</td>
+
+            <td class="info-label">Roll No.</td>
+            <td class="info-value">0827IT241105</td>
+        </tr>
+
+        <tr>
+            <td class="info-label">Course</td>
+            <td class="info-value">B.Tech</td>
+
+            <td class="info-label">Branch</td>
+            <td class="info-value">Information Technology</td>
+        </tr>
+
+        <tr>
+            <td class="info-label">Semester/Session</td>
+            <td class="info-value">8 / 2026</td>
+
+            <td class="info-label">Status</td>
+            <td class="info-value">Regular</td>
+        </tr>
+
+    </table>
+
+    <!-- SUBJECT DETAILS -->
+
+    <table class="subjects-table">
+
+        <thead>
+            <tr>
+                <th class="col-subject">Subject</th>
+                <th class="col-total-credit center">Total Credit</th>
+                <th class="col-earned-credit center">Earned Credit</th>
+                <th class="col-grade center">Grade</th>
+            </tr>
+        </thead>
+
+        <tbody id="subjects-body">
+
+            <tr data-credit="3" data-point="9">
+                <td>IT-801 Information Security [T]</td>
+                <td class="center">3</td>
+                <td class="center">3</td>
+                <td class="center pass">A+ »</td>
+            </tr>
+
+            <tr data-credit="1" data-point="9">
+                <td>IT-801 Information Security [P]</td>
+                <td class="center">1</td>
+                <td class="center">1</td>
+                <td class="center pass">A+ »</td>
+            </tr>
+
+            <tr data-credit="3" data-point="9">
+                <td>IT-802 Departmental Elective [T]</td>
+                <td class="center">3</td>
+                <td class="center">3</td>
+                <td class="center pass">A+ »</td>
+            </tr>
+
+            <tr data-credit="3" data-point="9">
+                <td>IT-803 Open Elective [T]</td>
+                <td class="center">3</td>
+                <td class="center">3</td>
+                <td class="center pass">A+ »</td>
+            </tr>
+
+            <tr data-credit="2" data-point="8">
+                <td>IT-804 D/O Elective Lab [P]</td>
+                <td class="center">2</td>
+                <td class="center">2</td>
+                <td class="center pass">A »</td>
+            </tr>
+
+            <tr data-credit="8" data-point="8">
+                <td>IT-805 Major Project-II [P]</td>
+                <td class="center">8</td>
+                <td class="center">8</td>
+                <td class="center pass">A »</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- RESULT SUMMARY -->
+
+    <table class="result-table">
+
+        <thead>
+            <tr>
+                <th style="width:33.33%">Result Des.</th>
+                <th style="width:33.33%">SGPA</th>
+                <th style="width:33.33%">CGPA</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td class="result-center pass" id="result-desc">
+                    PASS
+                </td>
+
+                <td class="result-center" id="result-sgpa">
+                    8.50
+                </td>
+
+                <td class="result-center" id="result-cgpa">
+                    8.50
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td></td>
+                <td style="background:#dcdcdc;font-weight:bold;">
+                    Division
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td></td>
+                <td class="result-center" id="result-division">
+                    -
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- DISCLAIMER -->
+<table>
+    <tbody>
+        <tr>
+    <div class="footer-section">
+
+        <p>
+            <strong>Data Source :</strong>
+            Rajiv Gandhi Proudyogiki Vishwavidhyalaya, Bhopal
+        </p>
+        
+        </tbody>
+</table>
+       
+
+        <p>
+            <strong>Disclaimer :</strong>
+         This is a system-generated document containing academic information retrieved from the Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) portal. The authenticity and validity of the information are subject to verification by the University.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- PRINT BUTTON -->
+
+<div class="print-wrapper">
+
+    <button class="print-link" onclick="window.print()">
+        Print
+    </button>
+
+</div>
+
+<script>
+
+// AUTOMATIC SGPA CALCULATION
+
+function calculateResult() {
+
+    const rows = document.querySelectorAll(
+        "#subjects-body tr"
+    );
+
+    let totalCredits = 0;
+    let earnedCredits = 0;
+    let totalPoints = 0;
+
+    rows.forEach(row => {
+
+        const credit = Number(row.dataset.credit);
+        const point = Number(row.dataset.point);
+
+        totalCredits += credit;
+        earnedCredits += credit;
+        totalPoints += credit * point;
+
+    });
+
+    const sgpa = totalPoints / totalCredits;
+
+    document.getElementById("result-sgpa").innerText =
+        sgpa.toFixed(2);
+
+    // Illustrative CGPA:
+    // Assumes previous cumulative CGPA is 8.50
+    // across 140 credits.
+
+    const previousCredits = 140;
+    const previousCGPA = 8.50;
+
+    const cgpa =
+        ((previousCredits * previousCGPA) + totalPoints) /
+        (previousCredits + totalCredits);
+
+    document.getElementById("result-cgpa").innerText =
+        cgpa.toFixed(2);
+
+    document.getElementById("result-desc").innerText =
+        earnedCredits === totalCredits ? "PASS" : "FAIL";
+
+    document.getElementById("result-division").innerText =
+        "-";
+
+}
+
+// RUN CALCULATION
+
+calculateResult();
+
+</script>
+
+</body>
+</html>
